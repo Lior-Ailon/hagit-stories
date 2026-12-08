@@ -416,6 +416,15 @@ body.playing .notes{display:block}
  .wave i{height:20px}.notes{display:none !important}
 }
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="סיפור לכל פרשת שבוע בקול, עם שאלות לדיון, טריוויה ומשחק זיכרון — לילדים ולכל המשפחה.">
+<meta property="og:title" content="סיפורים מהלב — סיפור לכל פרשת שבוע">
+<meta property="og:description" content="סיפור לכל פרשת שבוע בקול, עם שאלות לדיון, טריוויה ומשחק זיכרון — לילדים ולכל המשפחה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://lior-ailon.github.io/hagit-stories/hagit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lior-ailon.github.io/hagit-stories/">
 </head>
 <body>
 <div id="landMosaic"></div><div id="landBg"></div><div id="landVeil"></div><div id="landFrame"><div class="brd"></div><svg class="corner tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -615,8 +624,8 @@ body.playing .notes{display:block}
   </div>
 </div>
 
-<audio id="introAudio" src="story.mp3" preload="auto"></audio>
-<audio id="niggun" src="audio/beds/niggun_kids.mp3" preload="auto"></audio>
+<audio id="introAudio" src="story.mp3" preload="metadata"></audio>
+<audio id="niggun" src="audio/beds/niggun_kids.mp3" preload="metadata"></audio>
 <script>
 /* ====== נתוני הפרשות ====== */
 /* ====== מנוע שמע (Web Audio) ======
@@ -1288,5 +1297,6 @@ function renderEpisodeFromHash(){
 
 </script>
 <div id="landCred">נופי ארץ ישראל: תל באר שבע (CC BY 3.0, ויקישיתוף) · מערת המכפלה חברון (נחלת הכלל) · ירושלים העיר העתיקה (נחלת הכלל) · הכנרת מהר האושר (CC0) · מכתש רמון (CC BY-SA 4.0) · הר גריזים שכם (CC BY-SA 3.0) · טבריה 1862 (נחלת הכלל)</div>
+<script src="https://lior-ailon.github.io/ailon-task-apps/_shared/ailon-shell.js" defer></script>
 </body>
 </html>
