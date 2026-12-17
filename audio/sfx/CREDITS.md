@@ -71,3 +71,14 @@
 | baby3.mp3, baby4.mp3, baby5.mp3 | אותה הקלטת בכי של baby1 בגובה צליל שונה (CC0), כדי שהלידות השונות לא ישמעו כהקלטה אחת |
 | lamb.mp3 | פעיית טלה: הקלטת הכבשה (sheep.mp3) בגובה צליל גבוה וקצרה יותר |
 | ../beds/wedding_happy.mp3 | המנגינה השמחה של הפרויקט (niggun_happy.wav, נוצרה בקוד), לחתונה ולשמחה |
+
+## הקלטות שהורדו ב-v75 — BigSoundBank (CC0, Joseph Sardin)
+רישיון: CC0 (נחלת הכלל), בלי חובת קרדיט. הורדה בלי הרשמה.
+
+| קובץ | מקור | מה זה |
+|---|---|---|
+| teens_playground.mp3 | bigsoundbank.com/school-playground-football-s1072.html (קטע 4:28–4:41) | חצר בית ספר ומשחק כדורגל, קולות של ילדים בוגרים/נערים. גיל הדוברים לא מצוין באתר |
+| kids_play.mp3 | bigsoundbank.com/enfants-aux-jardin-des-plantes-s1003.html (קטע 0:12–0:25) | ילדים בגן הצמחים בפריז |
+
+## ניקוי קול בפרק 6 (v75)
+הקריינות של ויצא ב׳ נוקתה עם המסנן arnndn של ffmpeg (RNNoise) במודל somnolent-hogwash (sh.rnnn) מהמאגר github.com/GregorR/rnnoise-models, שלפי ה-README שלו אינו כפוף לזכויות יוצרים. עוצמת הניקוי 85%. קובץ המודל אינו בריפו, כי הוא נדרש רק בבניית האודיו ולא בזמן ריצה.

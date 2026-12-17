@@ -295,7 +295,7 @@ body{font-family:'Rubik','Varela Round',system-ui,sans-serif !important}
  display:grid;place-items:center;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.25);padding-left:2px}
 .eps .ep .meta{display:block;padding:9px 12px 12px}
 .eps .ep .epn{display:inline-block !important;background:var(--sky) !important;color:#fff !important;border-radius:999px !important;padding:2px 9px !important;font-size:11.5px !important;font-weight:700}
-.eps .ep .ept{display:block !important;font-weight:800 !important;font-size:16px !important;color:var(--ink) !important;margin-top:5px}
+.eps .ep .ept{display:block !important;font-weight:900 !important;font-size:21px !important;line-height:1.2 !important;color:var(--ink) !important;margin-top:6px}
 .eps .ep .epp{display:block !important;font-size:12.5px !important;color:var(--ink2) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* cards */
 .episode-card,.get-card,.reco-card,.about-card,.plans-card,#landGallery,#identityLine{background:var(--card) !important;border-radius:26px !important;
@@ -306,7 +306,7 @@ body{font-family:'Rubik','Varela Round',system-ui,sans-serif !important}
 .episode-photo{width:150px !important;height:150px !important;margin:62px auto 6px !important;border:6px solid #fff !important;border-radius:50% !important;
  box-shadow:0 10px 26px rgba(42,47,74,.25) !important;position:relative;z-index:2;background:#fff}
 .parasha-badge{background:var(--gold2) !important;color:#5a3d00 !important;border:none !important;font-weight:800 !important}
-.program-name{color:var(--ink) !important;font-family:'Rubik',sans-serif !important;font-weight:900 !important;font-size:28px !important}
+.program-name{color:var(--ink) !important;font-family:'Rubik',sans-serif !important;font-weight:900 !important;font-size:clamp(34px,8.5vw,46px) !important;line-height:1.15 !important;margin-top:6px}
 .episode-name{color:var(--ink2) !important}
 .play-btn{background:linear-gradient(180deg,#ffd24d,var(--gold)) !important;color:#3b2a00 !important;border:none !important;border-radius:999px !important;
  font-weight:900 !important;font-size:19px !important;padding:15px 34px !important;box-shadow:0 8px 0 #d39e0c,0 14px 24px rgba(211,158,12,.35) !important;
@@ -508,7 +508,7 @@ body.playing .notes{display:block}
       <!-- כרטיס פרק השבוע -->
       <div class="episode-card">
         <div class="episode-photo"><img id="epImg" src="art/lech-lecha.svg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
-        <div class="parasha-badge" id="parashaBadge">פרשת לך לך</div>
+        <div class="parasha-badge" id="parashaBadge" style="display:none"></div>
         <div class="program-name" id="epTitle">אברהם ולוט נפרדים</div>
         <div class="episode-name" id="epName">פרק 1 · אברהם ולוט נפרדים</div>
         <button class="play-btn" id="playBtn"><span class="ic">▶</span> להאזין לסיפור</button>
@@ -697,7 +697,7 @@ function sprinkleNext(sc,key){
 function bedStop(fo){ AX.beds.forEach(h=>{ if(h) h.stop(fo||1); }); AX.beds=[]; clearTimeout(AX.sprk); AX.sprk=null; AX.bedKey=''; }
 function axMusicStop(fo=1.4){ if(AX.music){ AX.music.stop(fo); AX.music=null; } }
 /* קולות חיות: מתחילים מיד (בלי עלייה איטית) כדי שהנעירה תישמע ברגע שמזכירים את החמור */
-const ANIMALS=['donkey','donkey2','camel','sheep','flock','goat','barnyard','barn','rooster','owl','wolf','lion','growl','baby1','baby2','baby3','baby4','baby5','lamb','bell'];
+const ANIMALS=['donkey','donkey2','camel','sheep','flock','goat','barnyard','barn','rooster','owl','wolf','lion','growl','baby1','baby2','baby3','baby4','baby5','lamb','kids_play','teens_playground','bell'];
 /* צלילים קצרים וקצביים: מתחילים מיד כדי להיות מסונכרנים עם המילה */
 const PERC=['tok','heartbeat','heartbeat_fast','heavy_steps','steps_away'];
 function sfx(name,vol,hold,rand,at,fo){
@@ -835,7 +835,7 @@ function nextEpisodeCard(){
       box.style.cssText='margin:16px auto 0;max-width:420px;background:#fffdf7;border:2px solid #e6d7bd;border-radius:18px;padding:14px 16px;text-align:center;box-shadow:0 6px 18px rgba(120,90,50,.12)';
       const host=document.getElementById('playBtn').parentElement; host.appendChild(box); }
     box.innerHTML='<div style="font-family:\'Varela Round\',sans-serif;color:#8a5a2b;font-size:15px;margin-bottom:8px">הסיפור הבא מחכה 🎧</div>'+
-      '<button id="nextEpBtn" style="background:#0d9488;color:#fff;border:none;border-radius:999px;padding:10px 20px;font-family:\'Rubik\',sans-serif;font-size:14px;font-weight:700;cursor:pointer">'+nxt.badge+' — '+nxt.title+'</button>';
+      '<button id="nextEpBtn" style="background:#0d9488;color:#fff;border:none;border-radius:999px;padding:10px 20px;font-family:\'Rubik\',sans-serif;font-size:14px;font-weight:700;cursor:pointer">'+nxt.title+'</button>';
     const b=document.getElementById('nextEpBtn');
     if(b) b.onclick=()=>{ try{ location.hash=nxt.id; location.reload(); }catch(e){} };
   }catch(e){}
@@ -1027,11 +1027,11 @@ const EP_ART={'lech-lecha':'art/lech-lecha.svg','toldot':'art/toldot.svg','toldo
 function renderBar(){
   const bar=document.getElementById('epsBar');
   bar.innerHTML=EPISODES.map((e,i)=>
-    `<div class="ep ${i===curIdx?'on':''}" data-i="${i}" data-id="${e.id}"><div class="thumb" style="background-image:url('${EP_THUMB[e.id]||'land/jerusalem.jpg'}')"></div><span class="meta"><span class="epn">${e.num}</span><span class="ept">${e.short}</span><span class="epp">${e.title}</span></span></div>`).join('');
+    `<div class="ep ${i===curIdx?'on':''}" data-i="${i}" data-id="${e.id}"><div class="thumb" style="background-image:url('${EP_THUMB[e.id]||'land/jerusalem.jpg'}')"></div><span class="meta"><span class="epn">${e.num}</span><span class="ept">${e.title}</span></span></div>`).join('');
   bar.querySelectorAll('.ep').forEach(el=>el.addEventListener('click',()=>renderEpisode(+el.dataset.i)));
 }
 /* EP_DATA_INJECTED */
-try{fetch('episodes_data.json?v=74').then(r=>r.json()).then(d=>{
+try{fetch('episodes_data.json?v=76').then(r=>r.json()).then(d=>{
   Object.keys(d).forEach(id=>{const e=EPISODES.find(x=>x.id===id);if(e){Object.assign(e,d[id]);} });
   if(typeof renderEpisodeFromHash==='function'){try{renderEpisodeFromHash();}catch(_){}}
 }).catch(e=>console.warn('ep data',e));}catch(e){}
@@ -1153,10 +1153,9 @@ function renderEpisode(i){
   si=-1; timerKind=null; clearTimeout(subTimer); niggunDone=false; try{resetSfx();resetSubBox();window.__sfxDone={};window.__sfxLast='';}catch(e){}
   try{niggun.pause();}catch(e){}
   try{ themeStop(0.3); TH.done=false; document.body.classList.remove('playing'); }catch(e){}
-  document.getElementById('parashaBadge').textContent=ep.badge;
   document.getElementById('epTitle').textContent=ep.title;
   try{ const _im=document.getElementById('epImg'); if(_im){ _im.src=EP_ART[ep.id]||'art/default.svg'; _im.alt=''; } }catch(_){}
-  document.getElementById('epName').textContent=ep.num+' · '+ep.title;
+  document.getElementById('epName').textContent=ep.num;
   document.getElementById('introLine').innerHTML=ep.intro;
   storyCard.innerHTML='<h3>📖 הסיפור של השבוע</h3>'+ep.story;
   ps=[...storyCard.querySelectorAll('p')];
@@ -1176,7 +1175,7 @@ function renderEpisode(i){
   if(chip){ chip.style.display=ep.audio?'none':'block'; }
   if(ep.audio){
     audio.pause();
-    audio.src=ep.audio+'?v=74';
+    audio.src=ep.audio+'?v=76';
     audio.onerror=guidedMode;
     audio.oncanplaythrough=()=>{ if(TH.active) return; btn.innerHTML='<span class="ic">▶</span> להאזין לסיפור'; btn.onclick=listenClick; };
     btn.innerHTML='<span class="ic">▶</span> להאזין לסיפור'; btn.onclick=listenClick;
